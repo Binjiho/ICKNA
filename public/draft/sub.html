@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Message - ICKNA 2026</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- [1] 공통 변수 --- */
+        :root {
+            --navy-dark: #1a2b50;
+            --blue: #0056b3;
+            --blue-light: #4dabf7;
+            --sky-bg: #f4f9ff;
+            --text-main: #111;
+            --text-sub: #555;
+            --white: #ffffff;
+            --container-width: 1400px;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        /* 초기화 */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Pretendard', sans-serif;
+            color: var(--text-main);
+            background: #fff;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; display: inline-block; transition: var(--transition); }
+        ul, li { list-style: none; }
+
+        .container { max-width: var(--container-width); margin: 0 auto; padding: 0 20px; position: relative; }
+
+        /* --- [2] Header --- */
+        .header-wrap { padding: 25px 0; background: #fff; border-bottom: 1px solid #f0f0f0; position: relative; z-index: 1100; }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; }
+        .logo-group { display: flex; align-items: center; gap: 25px; }
+        .logo img { transition: transform 0.3s; }
+        .logo:hover img { transform: scale(1.03); }
+        
+        .d-day-box {
+            position: relative;
+            background: linear-gradient(135deg, #0056b3 0%, #1a2b50 100%);
+            color: white;
+            padding: 10px 22px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 8px 20px rgba(0, 86, 179, 0.15);
+            transition: var(--transition);
+            cursor: pointer;
+            overflow: hidden;
+        }
+        .d-day-box::after {
+            content: ''; position: absolute; top: -50%; left: -100%; width: 50%; height: 200%;
+            background: rgba(255,255,255,0.2); transform: rotate(30deg); transition: 0.5s;
+        }
+        .d-day-box:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(0, 86, 179, 0.3); }
+        .d-day-box:hover::after { left: 150%; }
+        .d-day-icon svg { width: 22px; height: 22px; fill: #fff; }
+        .d-day-box:hover .bell-svg { animation: ring 0.5s ease-in-out infinite alternate; }
+        @keyframes ring { 0% { transform: rotate(-15deg); } 100% { transform: rotate(15deg); } }
+        .d-day-info strong { display: block; font-size: 24px; font-weight: 900; line-height: 1; color: #fff782; }
+        .d-day-info span { font-size: 11px; opacity: 0.8; display: block; margin-top: 4px; }
+
+        .util-nav { background: #f8f9fa; padding: 8px 25px; border-radius: 50px; font-size: 13px; font-weight: 600; display: flex; gap: 20px; }
+        .util-nav a:hover { color: var(--blue); }
+
+        /* --- [3] Navigation (New Mega Dropdown Style) --- */
+        .gnb-bar {
+            background: linear-gradient(to right, #0088d1, #0057a5, #7dc8ef);
+            height: 65px; 
+            position: relative; 
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .gnb-list { 
+            display: flex; 
+            justify-content: space-between; 
+            height: 100%; 
+            align-items: center; 
+            padding: 0 40px; 
+        }
+        
+        .gnb-list > li { 
+            flex: 1; 
+            text-align: center; 
+            height: 100%; 
+        }
+
+        .gnb-list > li > a {
+            color: white; 
+            font-weight: 700; 
+            font-size: 19px; 
+            width: 100%; 
+            height: 100%;
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            transition: 0.3s; 
+        }
+        
+        /* 1뎁스 호버 시 */
+        .gnb-bar:hover .gnb-list > li > a { opacity: 0.7; }
+        .gnb-bar .gnb-list > li:hover > a { opacity: 1; background: rgba(0,0,0,0.1); }
+
+        /* 전체 풀 메뉴 (Mega Dropdown) */
+        .full-menu-bg {
+            position: absolute;
+            top: 65px;
+            left: 0;
+            width: 100%;
+            height: 0; /* 기본 숨김 */
+            background: #fff;
+            overflow: hidden;
+            transition: height 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* GNB 영역에 마우스 오버 시 메뉴 펼쳐짐 */
+        .gnb-bar:hover .full-menu-bg {
+            height: 280px; /* 펼쳐질 높이 */
+        }
+
+        .full-menu-container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+            height: 100%;
+        }
+
+        .full-menu-flex {
+            display: flex;
+            justify-content: space-between;
+            padding: 30px 40px;
+            height: 100%;
+        }
+
+        .menu-col {
+            flex: 1;
+            text-align: center;
+            border-right: 1px solid #f0f0f0;
+        }
+        .menu-col:last-child { border-right: none; }
+
+        .menu-col ul li { margin-bottom: 12px; }
+        .menu-col ul li a {
+            font-size: 15px;
+            color: #555;
+            font-weight: 500;
+            transition: 0.2s;
+            display: block;
+        }
+        .menu-col ul li a:hover {
+            color: var(--blue);
+            font-weight: 700;
+            transform: translateX(3px);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* --- [4] 서브페이지 비주얼 영역 --- */
+        .sub-visual {
+            height: 320px;
+            background: url("./img/main-visual2.jpg") no-repeat center center / cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+            position: relative;
+            /* GNB보다 아래, LNB와 겹침 고려 */
+            z-index: 1; 
+        }
+
+        .sub-visual-titles { margin-bottom: 15px; }
+        .sub-visual-titles img { display: block; margin: 0 auto; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3)); }
+        .sub-tit-main { height: 70px; margin-bottom: 10px !important; }
+        .sub-tit-sub { height: 25px; opacity: 0.9; }
+
+        .sub-visual-info {
+            background: rgb(49 125 179);
+            backdrop-filter: blur(5px);
+            padding: 8px 25px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            font-size: 16px;
+            font-weight: 500;
+            color: #fff;
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+        }
+        .sub-visual-info i { color: #fff782; margin-right: 8px; }
+
+
+        /* --- [5] LNB (가로형 탭 메뉴) --- */
+        .lnb-wrap {
+            border-bottom: 1px solid #e1e1e1;
+            background: #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 65px; /* GNB 높이 아래에 붙음 */
+            z-index: 900;
+        }
+        .lnb-list {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+        }
+        .lnb-list li { position: relative; }
+        .lnb-list li a {
+            display: block;
+            padding: 20px 40px;
+            font-size: 17px;
+            font-weight: 500;
+            color: #666;
+            transition: all 0.3s;
+            position: relative;
+        }
+        .lnb-list li a:hover,
+        .lnb-list li a.active {
+            color: var(--blue);
+            font-weight: 800;
+        }
+        .lnb-list li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--blue);
+        }
+
+        /* --- [6] 콘텐츠 영역 --- */
+        .sub-content-wrap {
+            padding: 80px 0 120px;
+            display: block;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .main-content {
+            width: 100%;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-header { margin-bottom: 50px; border-bottom: 2px solid #eee; padding-bottom: 20px; text-align: center; }
+        .content-header h3 { font-size: 42px; font-weight: 900; color: #111; letter-spacing: -1px; margin-bottom: 10px; }
+
+        .welcome-text { line-height: 1.9; color: #444; font-size: 18px; }
+        .welcome-text p { margin-bottom: 25px; text-align: justify; word-break: keep-all; }
+        .welcome-text .highlight { color: var(--blue); font-weight: 700; }
+        .welcome-text h4 { font-size: 26px; color: var(--navy-dark); margin-bottom: 30px; font-weight: 800; text-align: center; }
+
+        .signature-group { margin-top: 80px; display: flex; justify-content: flex-end; align-items: center; gap: 40px; }
+        .sig-info { text-align: right; }
+        .sig-info span { display: block; font-size: 16px; color: #777; margin-bottom: 5px; }
+        .sig-info strong { font-size: 24px; color: #111; font-weight: 900; }
+        .sig-img { width: 180px; height: 80px; background: #f9f9f9; display: flex; justify-content: center; align-items: center; border-radius: 4px; border: 1px solid #eee; font-style: italic; color: #ccc; }
+
+        /* --- Footer --- */
+        footer { background: #1a1f2c; color: #a0aec0; padding: 60px 0 40px; font-size: 15px; border-top: 4px solid var(--blue); }
+        .footer-logo img { height: 50px; filter: brightness(0) invert(1); opacity: 0.9; }
+    </style>
+</head>
+<body>
+
+    <header class="header-wrap">
+        <div class="container header-inner">
+            <div class="logo-group">
+                <a href="#" class="logo"><img src="./img/header_logo.png" alt="ICKNA 2026" /></a>
+                <div class="d-day-box">
+                    <div class="d-day-icon">
+                        <svg class="bell-svg" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+                    </div>
+                    <div class="d-day-info">
+                        <strong>D-100</strong>
+                        <span>Today Jan 15, 2026</span>
+                    </div>
+                </div>
+            </div>
+            <ul class="util-nav">
+                <li><a href="#">HOME</a></li>
+                <li><a href="#">LOGIN</a></li>
+                <li><a href="#">SIGN-UP</a></li>
+                <li><a href="#" style="color:var(--blue-light)">ADMIN</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <nav class="gnb-bar">
+        <div class="container" style="height:100%;">
+            <ul class="gnb-list">
+                <li><a href="#">About</a></li>
+                <li><a href="#">Program</a></li>
+                <li><a href="#">Call for Abstracts</a></li>
+                <li><a href="#">Registration</a></li>
+                <li><a href="#">Invited Speaker Submission Portal</a></li>
+                <li><a href="#">Sponsorship</a></li>
+                <li><a href="#">Information</a></li>
+            </ul>
+        </div>
+
+        <div class="full-menu-bg">
+            <div class="full-menu-container">
+                <div class="full-menu-flex">
+                    
+                    <div class="menu-col">
+                        <ul>
+                            <li><a href="#">Welcome Message</a></li>
+                            <li><a href="#">Organization</a></li>
+                            <li><a href="#">History</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="menu-col">
+                        <ul>
+                            <li><a href="#">At a Glance</a></li>
+                            <li><a href="#">Scientific Program</a></li>
+                            <li><a href="#">Invited Speakers</a></li>
+                            <li><a href="#">Social Program</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="menu-col">
+                        <ul>
+                            <li><a href="#">Submission Guideline</a></li>
+                            <li><a href="#">Online Submission</a></li>
+                            <li><a href="#">Status Check</a></li>
+                            <li><a href="#">Awards</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="menu-col">
+                        <ul>
+                            <li><a href="#">Registration Guideline</a></li>
+                            <li><a href="#">Online Registration</a></li>
+                            <li><a href="#">Registration Confirmation</a></li>
+                            <li><a href="#">Visa Information</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="menu-col">
+                       <ul>
+                                <li></li>
+                        </ul>
+                    </div>
+
+                    <div class="menu-col">
+                       <ul>
+                                <li><a href="#">Sponsorship Opportunities</a></li>
+                                <li><a href="#">Our Sponsors</a></li>
+                            </ul>
+                    </div>
+
+                    <div class="menu-col">
+                        <ul>
+                                <li><a href="#">Venue & Transportation</a></li>
+                                <li><a href="#">Accommodation</a></li>
+                                <li><a href="#">Seoul, Korea</a></li>
+                                <li><a href="#">Useful Information</a></li>
+                                <li><a href="#">Visa & K-ETA</a></li>
+                            </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="sub-visual">
+        <div class="container">
+            <div class="sub-visual-titles">
+                <img src="./img/BN-tit.png" alt="ICKNA 2026" class="sub-tit-main">
+                <img src="./img/BN-subtit.png" alt="Subtitle" class="sub-tit-sub">
+                <img src="./img/BN-subtit2.png" alt="Subtitle" class="sub-tit-sub">
+            </div>
+
+            <div class="sub-visual-info">
+                <i class="fa-regular fa-calendar-check"></i> Nov 26 (Thu.) – 27 (Fri.), 2026 &nbsp;&nbsp;|&nbsp;&nbsp; 
+                <i class="fa-solid fa-location-dot"></i> Lotte Hotel Seoul, Korea
+            </div>
+        </div>
+    </section>
+
+    <div class="lnb-wrap">
+        <div class="container">
+            <ul class="lnb-list">
+                <li><a href="#" class="active">Welcome Message</a></li>
+                <li><a href="#">Overview</a></li>
+                <li><a href="#">Committee</a></li>
+                <li><a href="#">Notice</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="container sub-content-wrap">
+        <main class="main-content">
+            <div class="content-header">
+                <h3>Welcome Message</h3>
+            </div>
+            
+            <div class="welcome-text">
+                <h4>Invitation to <span class="highlight">ICKNA 2026</span></h4>
+                
+                <p>Dear Members of the Korean Neurological Association and Distinguished Colleagues from around the world,<br>
+
+It is a great honor to invite you to ICKNA 2026 (International Congress of KNA), which will be held in November 2026 at the Lotte Hotel in the heart of Seoul. Under the theme "A New Leap Toward the Future of Neurology," this congress will serve as a global platform for experts to gather and exchange the latest academic insights.
+
+Despite the rapidly changing medical environment over the past few years, we have remained committed to providing better care for our patients through relentless research and clinical experience. At ICKNA 2026, we will delve deeply into the most prominent topics of our time, including the neurological applications of Artificial Intelligence (AI) and Digital Healthcare, as well as innovative treatments for rare diseases.
+
+I sincerely hope that, amidst the beautiful autumn scenery of Seoul, this will be a valuable time not only for academic achievement but also for fostering warm friendship and camaraderie among colleagues.
+
+We look forward to your keen interest and active participation.
+
+Thank you.</p>
+
+                <div class="signature-group">
+                    <div class="sig-info">
+                        <span>President of ICKNA 2026 Organizing Committee</span>
+                        <strong>Gildong Hong, M.D., Ph.D.</strong>
+                    </div>
+                    <div class="sig-img">Signature Image</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 60px; margin-bottom: 20px;">
+                <div style="flex-shrink: 0;">
+                    <div class="footer-logo">
+                        <img src="./img/footerlogo.png" alt="ICKNA Logo" style="height: 50px; filter: brightness(0) invert(1); opacity: 0.9;">
+                    </div>
+                </div>
+                <div style="flex-grow: 1;">
+                    <p style="font-size: 18px; font-weight: 700; color: #ffffff; margin-bottom: 15px;">Korean Neurological Association (KNA)</p>
+                    <div style="line-height: 1.8; color: #cbd5e0;">
+                        <p style="margin-bottom: 4px;"><i class="fa-solid fa-location-dot" style="width: 20px; color: var(--blue-light);"></i>
+                            [03163] #1111 Daeil Building, 43 Insa-dong, Jongno-gu, Seoul, Korea
+                        </p>
+                        <p style="margin-bottom: 4px;"><i class="fa-solid fa-phone" style="width: 20px; color: var(--blue-light);"></i>
+                            Tel. +82-2-737-6530
+                        </p>
+                        <p><i class="fa-solid fa-envelope" style="width: 20px; color: var(--blue-light);"></i>
+                            Email. <a href="mailto:kna@neuro.or.kr" style="color: #ffffff; text-decoration: none;">kna@neuro.or.kr</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div style="border-top: 1px solid #2d3748; padding-top: 25px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; opacity: 0.6;">
+                <p>COPYRIGHT© ICKNA 2026. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

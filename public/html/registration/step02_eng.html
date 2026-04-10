@@ -1,0 +1,163 @@
+<?php
+$main = "sub";
+include $_SERVER['DOCUMENT_ROOT'].'/include/header.inc';
+?>
+<article class="sub-top-wrap">
+	<div class="sub-visual-text">
+		<h2 class="sub-visual-tit inner-layer"><img src="/assets/image/sub/img_subvisual_text.png" alt="ICKNA 2026 International Congress The Korean Neurological Association"></h2>
+	</div>
+	<div class="sub-menu-wrap">
+		<div class="inner-layer">
+			<ul class="sub-menu-list n5">
+				<li class="sub-menu-depth01">
+						<a href="#n" class="btn-sub-menu js-btn-sub-menu">Registration</a>
+						<ul>
+							<li><a href="#n">About Congress</a></li>
+							<li><a href="#n">Program</a></li>
+							<li><a href="#n">Call for Abstract</a></li>
+							<li><a href="#n">Registration</a></li>
+							<li><a href="#n">Invited Speaker<br>Submission Portal</a></li>
+							<li><a href="#n">Sponsorship</a></li>
+							<li><a href="#n">Information</a></li>
+						</ul>
+				</li>
+				<li class="sub-menu-depth02">
+					<a href="#n" class="btn-sub-menu js-btn-sub-menu">Online Registration</a>
+					<ul>
+						<li class="on"><a href="#n"><span>2depth</span></a></li>
+						<li><a href="#n"><span>2depth</span></a></li>
+						<li><a href="#n"><span>2depth</span></a></li>
+						<li><a href="#n"><span>2depth</span></a></li>
+					</ul>
+				</li>
+			</ul>
+		</div>
+	</div>
+</article>
+<article class="sub-contents">
+	<div class="page-tit-wrap inner-layer">
+		<h3 class="page-tit">Online Registration</h3>
+	</div>
+	<div class="sub-conbox inner-layer">
+		<div class="write-form-wrap regist-form-wrap">
+			<form action="" method="">
+				<fieldset>
+					<legend class="hide">Online Registration Overseas step01</legend>
+					<div class="bg-info-box">
+						<spna class="icon"><img src="/assets/image/sub/ic_regist_warn.png" alt=""></spna>Please make sure your information is correct.
+					</div>
+					<div class="sub-tit-wrap">
+						<h3 class="sub-tit">Personal Information</h3>
+					</div>
+					<ul class="write-wrap">
+						<li>
+							<div class="form-tit">Name</div>
+							<div class="form-con">
+								{First Name} {Last Name}
+							</div>
+						</li>
+						<li>
+							<div class="form-tit">Affiliation</div>
+							<div class="form-con">
+									{Affiliation-ENG}
+							</div>
+						</li>
+						<li>
+							<div class="form-tit">ID (E-mail)</div>
+							<div class="form-con">
+								yj.lee@m2community.co.kr
+							</div>
+						</li>
+						<li>
+							<div class="form-tit">Mobile phone</div>
+							<div class="form-con">
+								+82 123456789
+							</div>
+						</li>
+					</ul>
+					<div class="sub-tit-wrap">
+						<h3 class="sub-tit">Registration Fees</h3>
+					</div>
+					<div class="table-wrap">
+						<table class="cst-table">
+							<colgroup>
+								<col style="width: 50%;">
+								<col style="width: 50%;">
+							</colgroup>
+							<thead>
+								<tr>
+									<th><strong>Category</strong></th>
+									<th>Pre-Registration</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<th><strong>Specialist</strong></th>
+									<td>
+										<div class="radio-wrap cst text-center">
+											<label for="" class="radio-group"><input type="radio" name="" id="" disabled>USD 250</label>
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<th><strong>Resident/ Trainee</strong></th>
+									<td>
+										<div class="radio-wrap cst text-center">
+											<label for="" class="radio-group"><input type="radio" name="" id="" checked>USD 200</label>
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<th><strong>Non-Physician</strong><br><span class="help-text text-gray">(including nurses, technicians, and allied health professionals)</span></th>
+									<td>
+										<div class="radio-wrap cst text-center">
+											<label for="" class="radio-group"><input type="radio" name="" id="" disabled>USD 150</label>
+										</div>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<div class="price-box">
+						<strong>Total Amount : <span class="text-red">USD 250</span></strong>
+					</div>
+					<div class="sub-tit-wrap">
+						<h3 class="sub-tit">Registration Payment</h3>
+					</div>
+					<ul class="write-wrap">
+						<li>
+							<div class="form-tit">Payment Method</div>
+							<div class="form-con">
+								<div class="radio-wrap cst">
+									<label for="" class="radio-group"><input type="radio" name="" id="">Credit Card</label>
+								</div>
+							</div>
+						</li>
+					</ul>
+					<ul class="write-wrap">
+						<li>
+								<div class="form-con">
+										<div class="captcha">
+												<span class="img"><img id="captcha_img" src="/assets/image/common/img_captcha.png"></span>
+												<img src="/assets/image/common/ic_refresh.png" class="refresh" onclick="refresh_captcha();return false;">
+												<input type="text" name="captcha" id="captcha" class="form-item">
+										</div>
+										<p class="help-text mt-10 text-blue">
+												* For information security, you can register as a member after entering the text written below.
+										</p>
+								</div>
+						</li>
+					</ul>
+					<div class="btn-wrap text-center">
+						<a href="#n" class="btn btn-type1 color-type1">Cancel</a>
+						<a href="#n" class="btn btn-type1 color-type2">Modify</a>
+						<button type="submit" class="btn btn-type1 color-type4">Completed</button>
+					</div>
+				</fieldset>
+			</form>
+		</div>
+	</div>
+</article>
+<?php
+include $_SERVER['DOCUMENT_ROOT'].'/include/footer.inc';
+?>
